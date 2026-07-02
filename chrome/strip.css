@@ -1,0 +1,62 @@
+/* The strip is a drag handle with names on it. It stays mute: flat colors,
+   system font, one hairline, no gradients, pills, or icons. */
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  -webkit-app-region: drag;
+  user-select: none;
+  font: 12px system-ui, sans-serif;
+  background: #f3f3f3;
+  color: #1a1a1a;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+
+#tabs {
+  display: flex;
+  height: 100%;
+  align-items: stretch;
+  padding: 0 8px;
+  gap: 2px;
+}
+
+.tab {
+  -webkit-app-region: no-drag;
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  opacity: 0.55;
+  padding: 0 10px;
+}
+
+.tab.active {
+  border-bottom-color: currentColor;
+  opacity: 1;
+}
+
+.tab:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #202020;
+    color: #f0f0f0;
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+}

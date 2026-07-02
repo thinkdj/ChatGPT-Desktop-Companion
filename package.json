@@ -1,11 +1,11 @@
 {
   "name": "chatgpt-desktop-companion",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "main": "main.js",
-  "description": "ChatGPT desktop companion allows you to parallelly run ChatGPT as a sidebar desktop app when working on your computer",
+  "description": "A lightweight AI sidebar for your desktop: ChatGPT, Claude, Gemini, Perplexity, or any https app, one keystroke away",
   "homepage": "https://think.dj/",
   "keywords": [
-    "productivity", "chatgpt", "chat-gpt", "desktop", "companion", "electron"
+    "productivity", "ai", "sidebar", "chatgpt", "claude", "gemini", "perplexity", "desktop", "companion", "electron"
   ],
   "author": {
     "name": "thinkdj",
@@ -15,19 +15,33 @@
     "type": "git",
     "url": "https://github.com/thinkdj/ChatGPT-Desktop-Companion.git"
   },
+  "engines": {
+    "node": ">=22"
+  },
   "build": {
     "productName": "ChatGPT Desktop Companion",
     "appId": "dj.think.chatgpt-desktop-companion",
     "directories": {
       "output": "dist"
     },
+    "files": [
+      "main.js",
+      "src/**/*",
+      "chrome/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
     "mac": {
       "category": "public.app-category.productivity"
     },
     "win": {
-      "icon": "build/icon.ico",
+      "icon": "build-assets/icon.ico",
       "target": "nsis",
       "publisherName": "ChatGPT"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Utility"
     },
     "nsis": {
       "oneClick": false,
@@ -43,15 +57,15 @@
   },
   "scripts": {
     "start": "electron .",
+    "test": "node --test",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
     "postinstall": "electron-builder install-app-deps"
   },
-  "dependencies": {
-    "electron-prompt": "^1.7.0",
-    "electron-store": "^8.1.0"
-  },
   "devDependencies": {
-    "electron": "^23.1.1",
-    "electron-builder": "^23.6.0",
-    "electron-reload": "^2.0.0-alpha.1"
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.0"
   }
 }
